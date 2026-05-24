@@ -45,21 +45,32 @@ export class YoutubeAddChatItemActionHandler extends BaseChatActionHandler<AddCh
 
     const query = `
 WITH author AS (
-  (
-    SELECT DISTINCT source_id AS id
-    FROM track
-    WHERE source_type = 'YOUTUBE'
-      AND source_id NOTNULL
-      AND source_id != ''
-  )
-  UNION
-  (
-    SELECT DISTINCT filter_id AS id
-    FROM track
-    WHERE source_type = 'YOUTUBE'
-      AND filter_id NOTNULL
-      AND filter_id != ''
-  )
+  SELECT DISTINCT id
+  FROM (
+      (
+        SELECT source_id AS id
+        FROM user_pool
+        WHERE source_type = 'YOUTUBE'
+          AND source_id NOTNULL
+          AND source_id != ''
+      )
+      UNION
+      (
+        SELECT source_id AS id
+        FROM track
+        WHERE source_type = 'YOUTUBE'
+          AND source_id NOTNULL
+          AND source_id != ''
+      )
+      UNION
+      (
+        SELECT filter_id AS id
+        FROM track
+        WHERE source_type = 'YOUTUBE'
+          AND filter_id NOTNULL
+          AND filter_id != ''
+      )
+    )
 )
 SELECT *
 FROM author
