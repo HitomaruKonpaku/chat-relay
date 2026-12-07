@@ -58,9 +58,9 @@ const queues = [
       boardOptions: {
         uiConfig: {
           dateFormats: {
-            short: 'HH:mm:ss',
-            common: 'yyyy-MM-dd HH:mm:ss',
-            full: 'yyyy-MM-dd HH:mm:ss',
+            short: { hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' },
+            common: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' },
+            full: { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' },
           },
         },
       },

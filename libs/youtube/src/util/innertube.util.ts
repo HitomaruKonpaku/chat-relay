@@ -3,6 +3,7 @@ import { YoutubeVideoUtil } from './youtube-video.util'
 
 type InnertubeVideo = YTNodes.CompactVideo
   | YTNodes.GridVideo
+  | YTNodes.LockupView
   | YTNodes.PlaylistPanelVideo
   | YTNodes.PlaylistVideo
   | YTNodes.ReelItem
